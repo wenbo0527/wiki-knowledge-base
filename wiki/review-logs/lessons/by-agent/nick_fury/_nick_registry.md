@@ -2022,3 +2022,45 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 
 🕵️ nick_fury · 2026-08-11 16:08 CST · INC-2026-08-11-001 闭环 · L-60 族首 · 43 min 闭环 · dry_run 真实拦截 1 篇 meeting 笔记 · 边界守住 5 项
 
+
+---
+
+## 🆕 8-17 增量 · L-61 族首
+
+> **INC**: INC-2026-08-17-001
+> **触发**: 09:08 文博 "⚠️ 东方财富 000016 fail-fast: ConnectionError 是否可以清除？"（第 3 次问同样问题）
+> **耗时**: 17 min（09:08 → 09:25 闭环）
+> **关联**: L-29（沟通失败）/ L-55（fail-fast 设计）/ L-15+L-17（治本）
+
+### 关键数据
+
+| 维度 | 值 |
+|:---|:---|
+| INC | INC-2026-08-17-001 |
+| 教训族 | L-61（族首）|
+| 闭环耗时 | 17 min（09:08 → 09:25）|
+| 改动脚本 | `skills/rss-intelligence/scripts/etf_real_time_fetcher.py`（v2.6 → v2.7）|
+| 删 print 数 | 2 处（行 257 ETF + 行 348 指数）|
+| 备份 | `etf_real_time_fetcher.py.bak.20260817-l61-a1`（27159B）|
+| dry-run | 4 个宽基指数（000016/000300/000905/000688）全部 ✅ |
+| 影响上游 | 3 个（`daily_pipeline.py` / `daily_pipeline_enhanced.py` / `etf_hegang_report.py`）|
+
+### 4 子教训
+
+- **L-61.1** 设计性 print 必须明确标注意图（探针 vs 错误）
+- **L-61.2** 健康探针优先 `logging.debug` 而非 stdout
+- **L-61.3** 用户视角"持续报错" = stdout 噪声 = 必须消除
+- **L-61.4** 同一报错问 N 次 = 沟通失败 ≠ 技术失败
+
+### 边界守住 7 项
+
+C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-34 cron argv 不动 / L-49.10 等拍板
+
+### 待办（边界守）
+
+- [ ] 8-18 08:35 cron 跑通后看飞书推送是否还有 fail-fast 字样
+- [ ] 9-11 30 天后看 fail-fast 是否被完全遗忘
+- [ ] L-61.2 logging.debug 改造（如未来想恢复探针能力）
+- [ ] L-61 推广 checklist 跑一遍 daily_pipeline / etf_hegang_report 其它 print
+
+🕵️ nick_fury · 2026-08-17 09:25 CST · INC-2026-08-17-001 闭环 · L-61 族首 · 17 min 闭环 · stdout 噪声治理 · 4 子教训治本循环已启动
