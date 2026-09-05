@@ -2064,3 +2064,21 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 - [ ] L-61 推广 checklist 跑一遍 daily_pipeline / etf_hegang_report 其它 print
 
 🕵️ nick_fury · 2026-08-17 09:25 CST · INC-2026-08-17-001 闭环 · L-61 族首 · 17 min 闭环 · stdout 噪声治理 · 4 子教训治本循环已启动
+
+---
+
+## 📌 9-6 增量（cron watch 期间发现 B-5 · INC-2026-09-06-001 · L-62 待建）
+
+| ID | 类型 | 标题 | 路径 / 状态 |
+|:---|:---|:---|:---|
+| inc-2026-09-06-001 | INC 🆕 | **Get 笔记 API key 失效**（curl 实测 10004 unauthorized）— 06:00 + 21:00 两个 cron 即将 fail-closed | incidents/2026-09/inc_2026-09-06_001-getnote-api-key-失效.md ✅ 01:13 |
+| lesson-2026-09-06-l62 | Lesson 🆕 | **TOOLS.md key 实测可用日期必须每周复查**（L-62）— 49 天无声失效案例 | lessons/by-agent/nick_fury/lesson-2026-09-06-l62-key-weekly-verify.md ⏳ 24h 内 |
+| cron-template-fix | 建议 ⏳ | f0da80b0 cron prompt 模板静态写"2026-04-30"，每日触发都需 Nick 先纠正一次 → 建议改 cron prompt 用真实日期 | ⏳ 待文博拍板 |
+
+**L-62 治本 4 步**：
+- A. 新增 key 健康检查 cron（每日 01:00 curl /knowledge.list → 401/10004 立即告警）
+- B. TOOLS.md §5 加 "key 验证周期"（每周日 22:00 cron health 时必 curl）
+- C. TOOLS.md §5 改动态记录（不再写"实测 YYYY-MM-DD 可用"，改为每周日更新）
+- D. getnote sync log 加 auth check 行（每条 sync 末尾加 `auth_status: ok/fail`）
+
+🕵️ nick_fury · 2026-09-06 01:13 CST · INC-2026-09-06-001 沉淀 · L-62 待 24h 内写 · 49 天无声失效 → B-5 P1 阻塞
