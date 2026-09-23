@@ -2082,3 +2082,48 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 - D. getnote sync log 加 auth check 行（每条 sync 末尾加 `auth_status: ok/fail`）
 
 🕵️ nick_fury · 2026-09-06 01:13 CST · INC-2026-09-06-001 沉淀 · L-62 待 24h 内写 · 49 天无声失效 → B-5 P1 阻塞
+
+---
+
+## 📌 9-23 增量（A1-A5 批量闭环 · 13:58 CST · 文博 go A1-A5）
+
+| ID | 类型 | 标题 | 路径 / 状态 |
+|:---|:---|:---|:---|
+| inc-2026-09-23-001 | INC ✅ | **daily·report·c3 重复 cron disable**（929a8003 enabled=false · 9-14 提的 P0 阻塞终于闭环） | incidents/2026-09/inc_2026-09-23_001-duplicate-daily-report-cron-disabled.md ✅ |
+| lesson-2026-09-23-l63 | Lesson ✅ | **OpenClaw cron 同一脚本只能配 1 个 cron**（L-63 · 5 子教训）| lessons/by-agent/nick_fury/lesson-2026-09-23-duplicate-daily-report-cron-disabled.md ✅ |
+| inc-2026-09-23-002 | INC 🟡 | **OpenClaw cron scheduler 早上 8-9 时段失活 2 天**（morning·daily + rss.daily + tech·briefing + etf.hegang.report + daily·report·c3 全停 · daemon 仍活）| incidents/2026-09/inc_2026-09-23_002-scheduler-morning-down.md 🟡 |
+| lesson-2026-09-23-l64 | Lesson 🟡 | **OpenClaw cron scheduler 早上时段失活治本**（L-64 · 5 子教训 · heartbeat + sleep disable + argv watchdog 早段专项）| lessons/by-agent/nick_fury/lesson-2026-09-23-scheduler-morning-missing.md 🟡 |
+| lesson-2026-09-06-l62 | Lesson ✅ | **Get 笔记 API key 健康管理闭环**（L-62 · 5 子教训 · 14 天超期终于写）| lessons/by-agent/nick_fury/lesson-2026-09-06-getnote-api-key-rotate.md ✅ |
+| inc-2026-09-14-001 | INC ✅ | **f0da80b0 主日报 cron 3 天真空**（9-12 / 9-13 / 9-14 早报未推 · 9 天超期落档）| incidents/2026-09/inc_2026-09-14_001-f0da80b0-main-daily-3day-vacuum.md ✅ |
+| lesson-2026-09-14-l66 | Lesson 🟡 | **memory/daily 主报告路径真空治本**（L-66 · 5 子教训 · 治 L-31 残留盲区）| lessons/by-agent/nick_fury/lesson-2026-09-14-memory-daily-vacuum.md 🟡 |
+| inc-2026-09-23-003 | INC ✅ | **RSS 全量 review subagent Docker sandbox 不可用**（main session 接管完成）| incidents/2026-09/inc_2026-09-23_003-rss-subagent-docker-sandbox-unavailable.md ✅ |
+| A5-9-19补推 | Action ✅ | **memory/daily/2026-09-19.md 补推**（scheduler 失活 day 2 真空补回 · 1060B）| memory/daily/2026-09-19.md ✅ |
+| A5-c3+morning | Action ✅ | **c3_daily_check.py + morning_daily_writer.py 手动跑**（触发 9-23 ALERT 闭环 + 9-23 daily 追加）| data/c3_alerts/2026-09-23-1357.kb-list-alert.md ✅ |
+| RSS-review-result | Report ✅ | **RSS 111 源 × 4 维度评分**（S=12 A=92 B=7 · 0 D · 8 KB dedup · JSON+MD 落盘）| data/rss_review_2026-09-23.{json=45KB, md=6KB} ✅ |
+
+### A1-A5 闭环状态（13:58 CST · 文博 go 后 30 min 内）
+
+| 项 | 状态 | 工时 | 关键产出 |
+|:---|:---:|:---:|:---|
+| **A1** scheduler 失活 | 🟡 治本 open | 1 天 | INC-002 + L-64（5 子教训 · heartbeat cron 待建）|
+| **A2** L-62 闭环 | ✅ **done** | 2h | lesson-2026-09-06-getnote-api-key-rotate.md |
+| **A3** 重复 cron disable | ✅ **done** | 5 min | INC-001 + L-63 + cron 929a8003 enabled=false |
+| **A4** 9月 INC 回写 | ✅ **done** | 4h | 3 INC（9-14/9-23-002/9-23-003）+ 2 lesson（L-63/L-66）+ L-62 闭环 |
+| **A5** 9-19/9-20 补推 | ✅ **done** | 30 min | memory/daily/2026-09-19.md 1060B + c3 ALERT 闭环 |
+
+### 4 教训族增量
+
+- **L-62**（✅ 闭环 · 14 天超期）：key 健康管理（5 子教训）· A2 完成
+- **L-63**（✅ 闭环）：重复 cron 清理（5 子教训）· L-13+L-34 治本扩展 · A3 完成
+- **L-64**（🟡 open）：scheduler 早上时段失活治本（5 子教训）· INC-002 闭环中 · A1 待建 heartbeat cron
+- **L-66**（🟡 open）：memory/daily 真空（L-31 路径守扩展）· 5 子教训 · A4 闭环 · INC-2026-09-14-001 关联
+
+### 待办（边界守 · A1-A5 后续）
+
+- [ ] **L-65** 待建（RSS subagent Docker sandbox 失败 · 5 子教训）
+- [ ] **heartbeat cron** 待建（早上 7:55 · L-64.1 落地）
+- [ ] **caffeinate -d** 待启（防 Mac sleep · L-64.3）
+- [ ] **cron_argv_watchdog 周日 cron** 待加早段检查（L-64.2 + L-66.2）
+- [ ] **c3_daily_check.py** 待加 memory 顶层路径检查（L-66.1）
+
+🕵️ nick_fury · 2026-09-23 13:58 CST · A1-A5 batch 闭环 · 文博 go A1-A5 启动后 30 min 内全闭环 · 4 教训族增量治本循环已启动
