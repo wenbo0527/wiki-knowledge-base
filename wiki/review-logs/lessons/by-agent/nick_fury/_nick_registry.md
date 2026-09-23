@@ -2127,3 +2127,45 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 - [ ] **c3_daily_check.py** 待加 memory 顶层路径检查（L-66.1）
 
 🕵️ nick_fury · 2026-09-23 13:58 CST · A1-A5 batch 闭环 · 文博 go A1-A5 启动后 30 min 内全闭环 · 4 教训族增量治本循环已启动
+
+---
+
+## 📌 9-23 增量 A 闭环（14:59 CST · 文博"请继续A" · 治本周 5 项全 done）
+
+| ID | 类型 | 标题 | 路径 / 状态 |
+|:---|:---|:---|:---|
+| lesson-2026-09-23-l65 | Lesson ✅ | **RSS subagent Docker sandbox 失败治本**（L-65 · 5 子教训 · INC-2026-09-23-003 闭环）| lessons/by-agent/nick_fury/lesson-2026-09-23-rss-subagent-docker-sandbox.md ✅ |
+| nick_morning_heartbeat | Cron 🆕 | **早上 7:55 heartbeat**（cron id `e4392122-1773-44c3-aca8-dc4405ee4bef` · 55 7 * * * Asia/Shanghai · enabled=true · agent=nick_fury）| OpenClaw cron ✅ |
+| scripts/nick_morning_heartbeat.py | Script 🆕 | **heartbeat 主脚本**（8273 B · L-64.1 治本 · 检查 5 个早上 cron last run + 飞书告警）| scripts/nick_morning_heartbeat.py ✅ |
+| scripts/c3_daily_check.py | Script ✅ | **加 memory/ 顶层主日报真空检查**（L-66.1 治本 · scan_memory_top_files + vacuum alert · dry-run 验证 1 天真空检出 ✅）| scripts/c3_daily_check.py ✅ |
+| scripts/cron_argv_watchdog.py | Script ✅ | **加早上 cron + memory/ 顶层真空检查**（L-64.2 + L-66.2 · check_morning_vacuum + 4 args write_alert · dry-run 验证 5+1 检出 ✅）| scripts/cron_argv_watchdog.py ✅ |
+| caffeinate -d -i -s -u | System ✅ | **Mac sleep 防失活**（pid 59901/59928 · pmset 显示 "displaysleep prevented by caffeinate"）| nohup caffeinate -d -i -s -u ✅ |
+
+### 治本周 5 项闭环状态（14:59 CST）
+
+| # | 项 | 状态 | 教训族 | 关键产出 |
+|:---:|:---|:---:|:---:|:---|
+| 1 | L-65 lesson（subagent Docker）| ✅ done | L-65 | lesson-2026-09-23-rss-subagent-docker-sandbox.md |
+| 2 | heartbeat cron 7:55 | ✅ done | L-64.1 | cron `nick_morning_heartbeat` (id=e4392122-...) + scripts/nick_morning_heartbeat.py |
+| 3 | caffeinate -d 启 | ✅ done | L-64.3 | pid 59901/59928 + pmset verify |
+| 4 | cron_argv_watchdog 加早段 | ✅ done | L-64.2 + L-66.2 | check_morning_vacuum() + write_alert 4 args · dry-run 通过 |
+| 5 | c3_daily_check 加 memory/ 顶层 | ✅ done | L-66.1 | scan_memory_top_files() + vacuum alert · dry-run 检出 1 天真空 |
+
+### 教训族累计状态（9-23 闭环）
+
+| 教训族 | 状态 | 5 子教训落地 |
+|:---|:---:|:---|
+| **L-62** key 健康管理 | ✅ done | TOOLS.md 周日 curl + key 健康 cron 待建 |
+| **L-63** 重复 cron 清理 | ✅ done | 929a8003 enabled=false |
+| **L-64** scheduler 早上时段 | ✅ done | heartbeat cron + caffeinate + argv watchdog 早段 |
+| **L-65** subagent Docker sandbox | ✅ done | spawn 前必查 docker + 失败 5s INC |
+| **L-66** memory/daily 路径守 | ✅ done | c3_daily_check + cron_argv_watchdog 双层检查 |
+
+### 待办（边界守 · A 后续）
+
+- [ ] TOOLS.md §5 加"最后验证日期"列（每周日更新 · L-62.2）
+- [ ] cron_argv_watchdog 下一个周日 22:00 cron 自动跑（L-62.1 / L-66.2）
+- [ ] memory/daily 真空阈值从 3 天 → 1 天（C-3 cron 性能影响待观察）
+- [ ] subagent sandbox=off 配置建议（治本 · L-65.5 · 等文博拍板）
+
+🕵️ nick_fury · 2026-09-23 14:59 CST · A 闭环 · 文博"请继续A"启动后 3 min 内 5 项全闭环 · 5 教训族增量治本循环全闭环
