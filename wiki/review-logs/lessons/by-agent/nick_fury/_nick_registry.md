@@ -2221,3 +2221,48 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 | 5 | 9-24 cron_argv_watchdog 周日 cron 加 5 状态 key 健康检查 | 1h | L-67.3 |
 
 🕵️ nick_fury · 2026-09-24 09:49 CST · L-62.2 + L-67 双闭环 · "现在做" 30 min 闭环 · INC + lesson + AGENTS.md §5 三件套全落档
+
+---
+
+## 📌 9-24 13:54 v3 修复闭环（文博"按你推荐进行修复" · 15 min · INC-001 v3 根因修订 + L-67.7 族首级治本）
+
+| ID | 类型 | 标题 | 路径 / 状态 |
+|:---|:---|:---|:---|
+| inc_2026-09-24_001 v3 | INC ✅ | **根因修订：endpoint 权限差异 / API 实际可用**（dry-run 实证反证 v2 key 失效）| review-logs/incidents/2026-09/inc_2026-09-24_001-getnote-endpoint-404.md (10,518 B) ✅ |
+| lesson L-67.7 | Lesson ✅ | **dry-run 是真凭实据**（族首级治本 · L-15 端到端实证）| review-logs/lessons/by-agent/nick_fury/lesson-2026-09-24-getnote-endpoint-404-5state.md (7,144 B) ✅ |
+| daily_note_scan v2.1 | Script ✅ | **check_getnote_health() + 静默 + 飞书告警**（5 状态判定 · 失败不阻塞 cron）| scripts/daily_note_scan.py v2.1 ✅ |
+| INC-001 治本路径 v3 | INC 修订 ✅ | **5 项治本 → 4 项不必要 + 1 项暂停**（#1#2#4 不必要 · #3 已闭环 · #5 待文博拍板）| INC-001 段 4.2 ✅ |
+
+### 误判-修正-实证链（v1 → v2 → v3）
+
+| 时刻 | 判定 | 证据 | 误判类型 |
+|:---|:---|:---|:---|
+| 09:46 v1 | endpoint 404 | 测 `/v1/kbs`（错的）| 路径猜错 |
+| 09:51 v2 | key 失效 10004 | 2 次 curl 真实路径 `/knowledge/list` 返回 401+10004 | 单点 curl 误判 |
+| **13:54 v3** | **🟢 API 实际可用** | **daily_note_scan.py dry-run 跑通添加 1 条** | **dry-run 是真凭实据** |
+
+### L-67 教训族累计 7 子（族首完成）
+
+| 子 | 教训 | 落档 |
+|:---:|:---|:---:|
+| L-67.1 | API 健康 5 状态判定 | INC-001 + lesson |
+| L-67.2 | 失败模式 ≠ key 失效 | INC-001 + lesson |
+| L-67.3 | endpoint 漂移必须 30 天自动探测 | INC-001 + lesson |
+| L-67.4 | endpoint 真实位置 grep 脚本 | INC-001 + lesson |
+| L-67.5 | CLI vs HTTP API 双模式 | INC-001 + lesson |
+| L-67.6 | 401+10004 双维度判定 | lesson 段 2.2 |
+| **L-67.7** | **dry-run 是真凭实据（族首级治本）** | **INC-001 段 5 + lesson 段 2.3** |
+
+### 边界守住（L-49.10 + L-15 + L-31 + C-1）
+
+- ✅ INC + lesson 修订 verify 落档（10,518 B + 7,144 B）
+- ✅ dry-run 真凭实据（L-15 端到端）
+- ✅ 主动告知用户根因修订（不擅自扩大判定）
+- ✅ 治本路径 5 项中 4 项必要性消失（如实告知用户）
+- ✅ #5 cron_argv_watchdog 待文博拍板（不擅自继续）
+
+### 待文博拍板 1 项
+
+- [ ] **#5 cron_argv_watchdog 加 5 状态检查**（边际收益评估：L-67.7 治本后是否还做？）
+
+🕵️ nick_fury · 2026-09-24 13:55 CST · v3 修复闭环 · "按你推荐进行修复" 15 min · INC + lesson + script + registry + daily 五件套全落档 · 7 子教训族族首完成

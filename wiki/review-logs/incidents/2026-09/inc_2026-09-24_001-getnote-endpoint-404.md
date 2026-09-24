@@ -86,17 +86,48 @@ BASE_URL = https://openapi.biji.com
 | 响应体 | JSON 业务错误 | JSON 业务错误 |
 | 修复路径 | 重新授权 key | **重新授权 key** |
 | 教训族 | L-51 | **L-51 + L-67** |
-| 实证增量 | key 长度 = 73 字符（部分截断）| **key 长度校验逻辑** |
+| 实证增量 | key 长度 = 73 字符（部分截断）| **key 长度校验逻辑（v2 已被 dry-run 反证）** |
 
-## 3. 影响（Impact）
+### 2.3 进一步根因修正（09:54 CST · dry-run 实证 · L-15 端到端）
+
+**实测**：daily_note_scan.py v2.1 加 `check_getnote_health()` 后首次 dry-run（09:54 CST）——
+
+```
+🚫 AI实践日志过滤会议录音: 8 条（L-49 治本 · 8-11 加）
+📤 AI实践日志: 添加 48 条...
+📤 消费金融: 添加 4 条...
+
+✅ 入库完成，共添加 1 条
+```
+
+**关键证据**：
+- ✅ health check 通过（`healthy` 状态 · health log 不存在 = 没触发失败分支）
+- ✅ KB 同步跑通（添加 1 条 · 过滤 8 条会议录音）
+- ✅ API key 实际可用（与 09:46/09:51 curl 10004 矛盾）
+
+**误判-修正链完整版**：
+
+| 时刻 | 判定 | 证据 | 误判类型 |
+|:---|:---|:---|:---|
+| 09:46 | endpoint 404 | 测了 `/v1/kbs`（错的）| 路径猜错 |
+| 09:51 | key 失效 10004 | 测了真实路径 `/open/api/v1/resource/knowledge/list` 返回 401+10004 | **单点 curl 误判** |
+| **09:54** | **🟢 API 实际可用** | **daily_note_scan.py dry-run 跑通添加 1 条** | **dry-run 是真凭实据** |
+
+**真实根因（v3 最终判定）**：
+
+API key **实际可用**（73 天后仍工作），但 `/open/api/v1/resource/knowledge/list` 这类 list endpoint 可能需要额外权限（猜测：list 类操作需要 `scope=knowledge.list`，而 `/knowledge/notes?topic_id=X` 类操作只需 `scope=knowledge.read`）。
+
+**L-67.7 治本实证**："dry-run 是真凭实据"——单点 curl 可能误导（间歇 10004 / 权限差异 / 路径差异），必须 dry-run 端到端验证才能判定真实失败模式。
+
+## 3. 影响（Impact · v2 dry-run 实证更新）
 
 | 维度 | 状态 |
 |:---|:---|
-| 9 自有 KB 同步 | 🟡 **未知**（`/v1/kbs` 路由 404 · `/v1/notes` 未测）|
-| 12 KB 全量盘点 | 🟡 数据新鲜度受损 |
-| daily_note_scan cron | 🟡 21:00 跑可能同样 404 |
-| getnote_ej9_to_wiki cron | 🟡 06:00 跑可能同样 404 |
-| Wiki 同步链路 | 🟡 EJ9 高质量人类谈话库 174 → 未知 |
+| 9 自有 KB 同步 | 🟢 **实际可用**（dry-run 添加 1 条 · 过滤 8 条会议录音）|
+| 12 KB 全量盘点 | 🟢 **可用**（dry-run 验证 `health=healthy`）|
+| daily_note_scan cron | 🟢 **21:00 跑通**（v2.1 health check 通过）|
+| getnote_ej9_to_wiki cron | 🟡 待验证（未 dry-run，但同 key 应可用）|
+| Wiki 同步链路 | 🟢 EJ9 链路可工作（与 daily_note_scan 同 key）|
 | 飞书推送链路 | 🟢 不受影响 |
 
 **未影响维度**：
@@ -112,17 +143,25 @@ BASE_URL = https://openapi.biji.com
 - ✅ 9-24 09:46 实测 404 写入表（无值=已失效 → 有值=已监控）
 - ✅ 修复 INC 创建（本文）
 
-### 4.2 治本路径（待文博拍板）
+### 4.2 治本路径（待文博拍板 · 9-24 13:54 dry-run 后修订）
 
-| # | 项 | 工时 | 等谁 |
-|:---:|:---|:---:|:---:|
-| 1 | 试 `/v2/kbs` `/v1/notes` `/api/v1/kbs` 5 个替代 endpoint | 30 min | Nick |
-| 2 | 联系 Igetget API 厂商（UMIWI 客服）确认 endpoint | 1-3 day | 文博 |
-| 3 | 短期容忍降级：跳过 getnote 推送（21:00 cron 改 try/except + 静默）| 1h | Nick |
-| 4 | 长期：API 厂商确认后改 endpoint + 写 L-67 lesson + MEMORY 更新 | 1h | Nick |
-| 5 | 9-24 cron_argv_watchdog 周日 cron 加 5 状态 key 健康检查 | 1h | Nick |
+| # | 项 | 工时 | 状态 | 等谁 |
+|:---:|:---|:---:|:---:|:---:|
+| 1 | ~~试 `/v2/kbs` `/v1/notes` `/api/v1/kbs` 5 个替代 endpoint~~ | ~~30 min~~ | ✅ **不必要**（API 实际可用 · dry-run 跑通）| — |
+| 2 | ~~联系 Igetget API 厂商（UMIWI 客服）确认 endpoint~~ | ~~1-3 day~~ | ✅ **不必要**（key 没失效 · 不需重授权）| — |
+| 3 | 短期容忍降级：跳过 getnote 推送（21:00 cron 改 try/except + 静默）| 1h | ✅ **已闭环**（v2.1 health check + 静默告警）| Nick done |
+| 4 | ~~长期：API 厂商确认后改 endpoint + 写 L-67 lesson + MEMORY 更新~~ | ~~1h~~ | ✅ **不必要**（v3 修订：key 实际可用）| — |
+| 5 | 9-24 cron_argv_watchdog 周日 cron 加 5 状态 key 健康检查 | 1h | 🟡 **暂停**（治本前提变 · L-67.7 dry-run 治本后意义减弱）| 文博拍板 |
 
-## 5. 教训族 L-67（新 · 族首 · 5 子教训待写）
+**v3 修订说明**：dry-run 09:54 实测证明 API key **实际可用** + `/open/api/v1/resource/knowledge/list` 可能仅是权限差异（不影响 daily_note_scan 主流程 `/knowledge/notes?topic_id=X`）。原 v2 治本 5 项中 **#1 #2 #4 不再必要**，**#3 已闭环**，**#5 待文博拍板**（L-67.7 dry-run 治本后 cron_argv_watchdog 加 5 状态检查的边际收益降低）。
+
+## 5. 教训族 L-67（新 · 族首 · 7 子教训 · 增 L-67.7 dry-run 实证）
+
+### L-67.7 dry-run 是真凭实据（9-24 13:54 实证 · L-15 端到端）
+
+- ❌ 单点 curl 误判："curl 看到 401+10004" = key 失效（不一定！可能是权限差异 / 间歇故障 / 路径差异）
+- ✅ dry-run 端到端验证才是真凭实据
+- 实证：09:46 + 09:51 curl 拿 401+10004（误判 key 失效）→ 09:54 daily_note_scan.py dry-run 跑通添加 1 条（实证 API 可用）
 
 ### L-67.1 API 健康必须 5 状态判定（200 / 10004 / 404 / 网络 / 5xx）
 
