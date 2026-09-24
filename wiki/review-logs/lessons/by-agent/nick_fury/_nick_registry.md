@@ -2169,3 +2169,55 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 - [ ] subagent sandbox=off 配置建议（治本 · L-65.5 · 等文博拍板）
 
 🕵️ nick_fury · 2026-09-23 14:59 CST · A 闭环 · 文博"请继续A"启动后 3 min 内 5 项全闭环 · 5 教训族增量治本循环全闭环
+
+---
+
+## 📌 9-24 增量 L-62.2 + L-67 闭环（09:49 CST · 文博"现在做" · 30 min · INC + lesson 落档）
+
+| ID | 类型 | 标题 | 路径 / 状态 |
+|:---|:---|:---|:---|
+| inc_2026-09-24_001 | INC 🆕 | **getnote endpoint /v1/kbs 404 路由未注册**（L-67 族首触发 · HTTP 404 + Igetget TID 1008f2c67543f001 · UMIWI 网关）| review-logs/incidents/2026-09/inc_2026-09-24_001-getnote-endpoint-404.md ✅ |
+| lesson-2026-09-24 | Lesson 🆕 | **L-67 API 健康 5 状态判定**（200/10004/404/网络/5xx · 5 子教训 · INC-001 闭环）| review-logs/lessons/by-agent/nick_fury/lesson-2026-09-24-getnote-endpoint-404-5state.md ✅ |
+| AGENTS.md §5 | Edit ✅ | **Get笔记认证加"最后验证日期"列**（L-62.2 治本 · 9-24 09:46 实测 HTTP 404 已填入）| workspace/agents/nick_fury/AGENTS.md §5 ✅ |
+
+### L-67 5 子教训增量
+
+- **L-67.1** API 健康必须 5 状态判定（200/10004/404/网络/5xx）
+- **L-67.2** 失败模式 ≠ key 失效（4 种失败分别处理）
+- **L-67.3** endpoint 漂移必须 30 天自动探测（周日 cron_argv_watchdog 加）
+- **L-67.4** endpoint 真实位置 grep 脚本（不是文档）
+- **L-67.5** getnote CLI vs HTTP API 双模式并存
+
+### 9-24 09:46 实测关键证据
+
+| 项 | 值 |
+|:---|:---|
+| **真实 endpoint** | `https://openapi.biji.com`（非 `api.getnote.com`）|
+| **IP** | `203.107.55.63`（阿里云 UMIWI/得到/优米特）|
+| **HTTP** | **404 Not Found** |
+| **响应** | HTML 静态 404 页 "路由未注册，请联系管理员" |
+| **Trace ID** | `Igetget TID: 1008f2c67543f001` |
+| **DNS** | ✅ 解析成功（13.248.169.48 / 76.223.54.146 AWS）|
+| **服务** | ✅ 网关在线（HTML 404 而非 5xx）|
+
+### 4 个 endpoint 全测结果
+
+| endpoint | HTTP | 判定 |
+|:---|:---:|:---|
+| api.getnote.com/v1/kbs | 000 | 🔵 DNS/连接失败（非真 endpoint）|
+| api.getnote.com | 000 | 同上 |
+| api.getnote.com/kbs | 000 | 同上 |
+| openapi.biji.com | 404 | 🟠 endpoint 路由失效 |
+| openapi.biji.com/v1/kbs | **404** | 🟠 **核心证据** |
+
+### 待办（边界守 · 5 项 · 等文博拍板）
+
+| # | 项 | 工时 | 教训族 |
+|:---:|:---|:---:|:---:|
+| 1 | 试 `/v2/kbs` `/v1/notes` `/api/v1/kbs` 5 个替代 endpoint | 30 min | L-67.1 |
+| 2 | 联系 Igetget API 厂商（UMIWI 客服）确认 endpoint | 1-3 day | L-67.4 |
+| 3 | 短期容忍降级：跳过 getnote 推送（21:00 cron try/except + 静默）| 1h | L-67.2 |
+| 4 | 长期：API 厂商确认后改 endpoint + 写 L-67 lesson | 1h | L-67.1-5 |
+| 5 | 9-24 cron_argv_watchdog 周日 cron 加 5 状态 key 健康检查 | 1h | L-67.3 |
+
+🕵️ nick_fury · 2026-09-24 09:49 CST · L-62.2 + L-67 双闭环 · "现在做" 30 min 闭环 · INC + lesson + AGENTS.md §5 三件套全落档
