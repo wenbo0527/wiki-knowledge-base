@@ -120,3 +120,28 @@
 
 🕵️ nick_fury · 2026-11-12 19:05 CST · L-70 族 6 子条
 <!-- project: path:/Users/wenbo/.openclaw/workspace -->
+
+---
+
+## 七、结案（19:06 文博指令「放弃处理」）
+
+文博决定放弃本次清理 → 停止全部 id 体系追查，以下 3 条后续路径**不再尝试**：
+(a) 老版 Get 笔记 web 登录态（托管浏览器无登录 / Chrome 扩展未连接）
+(b) 另一账号的 `gk_live_` 凭证
+(c) 别的内部工具入口
+
+**遗留挂起项（不再主动推进）**：
+1. 8 位 hex id 的出处归属
+2. 清单来源工具及其导出接口凭证
+3. 第 5 组多出的 `499ef0eb`
+4. 第 16 组「外数档案 v8」（已实测为最终版，随任务挂起）
+5. 第 17 组保留项双 id（`caac9fc1`、`071b922f`）是否有意
+
+**备份加固**：已从 `/tmp/kb_full.json`（易被系统清理）归档到 workspace
+`data/kb_backup_2026-11-12/kb_full.json`（6.7MB / 739 条正文 / sha256 `6e500190…d2c6a`）。
+
+**知识库状态**：未变动，`AI实践日志` note_count 19:07 二次复核仍 **739**，无需任何修复动作。
+
+**关联 INC**：`review-logs/incidents/2026-11/inc_2026-11-12_001-getnote-kb-cleanup-blocked-by-id-mismatch.md`
+
+🕵️ nick_fury · 2026-11-12 19:11 CST · L-70 结案
