@@ -148,7 +148,7 @@ A structured, trilingual (繁中 / 简中 / English) learning roadmap for agenti
 
 A股多Agent投研框架 — 适配A股数据源(龙虎榜/游资/解禁等)，7位分析师基于A股规则的辩论决策，基于TradingAgents深度改造，适配大A。A-share multi-agent investment research framework — 7 AI analysts, bull/bear debate, risk assessment。
 
-### [SalhaNabil/CloakBrowser](https://github.com/SalhaNabil/CloakBrowser)
+### [CloakHQ/CloakBrowser](https://github.com/CloakHQ/CloakBrowser)
 **关键词**: multi-agent | **Stars**: 489
 
 CloakBrowser Github: anti-detect browser download, source-level chromium patches, browser fingerprinting spoofing, multi-accounting tool, canvas webgl modification, proxy manager http socks5, cookie isolation, session import export, user-agent switcher, puppeteer playwright automation api, profile sharing, web scraping free, github 

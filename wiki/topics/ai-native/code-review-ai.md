@@ -164,7 +164,7 @@ AI审查重点：
 
 ### 4.1 GitHub AI Autobot Action
 
-> 来源：https://github.com/jon-the-dev/github-ai-autobot-action
+> 来源：https://github.com/jon-the-dev/github-ai-autobot-action ⚠️ 2026-11-17 实测该仓库已删除（404），链接暂留作历史痕迹
 
 **企业级AI代码审查自动化工具**，基于OpenAI GPT和Anthropic Claude。
 

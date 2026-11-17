@@ -79,7 +79,7 @@ date: 2026-04-24
 
 | 指标 | 值 |
 |------|-----|
-| GitHub | [dateparser/dateparser](https://github.com/dateparser/dateparser) |
+| GitHub | [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) |
 | Stars | 2.8k |
 | 语言 | Python |
 | 特点 | 支持多语言时间表达式 |
@@ -182,7 +182,7 @@ engine = create_engine(
 
 | 指标 | 值 |
 |------|-----|
-| GitHub | [apache/incubator-datafusion](https://github.com/apache/incubator-datafusion) |
+| GitHub | [apache/datafusion](https://github.com/apache/datafusion) |
 | Stars | 5.3k |
 | 特点 | WrenAI底层引擎 |
 

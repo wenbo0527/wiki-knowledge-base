@@ -226,7 +226,7 @@ OpenClaw的核心设计允许AI Agent获得完整的系统访问权限，
 - [SwarmClaw](https://github.com/swarmclawai/swarmclaw) - 编排仪表板
 - [AgentPen](https://agentpen.io) - macOS管理面板
 - [ClawKit](https://getclawkit.com) - 配置调试工具
-- [awesome-chinese-ai-agents](https://github.com/happydog-intj/awesome-chinese-ai-agents) - 中文资源
+- [awesome-chinese-ai-agents](https://github.com/happydog-intj/awesome-chinese-ai-agents) - 中文资源 ⚠️ 2026-11-17 实测该仓库已删除（404），链接暂留作历史痕迹
 
 ### 文章
 - [OpenClaw: When AI Agents Get Full System Access. Security nightmare?](https://innfactory.ai/en/blog/openclaw-ai-agent-security/)

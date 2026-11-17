@@ -161,7 +161,7 @@ date: 2026-04-24
 ## 情报来源
 
 - [vibe-coding-cn](https://github.com/2025Emma/vibe-coding-cn) (19k+ stars)
-- [Andrej Karpathy - Superpowers](https://github.com/Kimani54/superpowers)
+- [Andrej Karpathy - Superpowers](https://github.com/obra/superpowers)
 - [Cursor-Windsurf-Mastery-Handbook](https://github.com/hamodywe/Cursor-Windsurf-Mastery-Handbook) (企业级AI开发手册)
 - 知乎社区讨论
 

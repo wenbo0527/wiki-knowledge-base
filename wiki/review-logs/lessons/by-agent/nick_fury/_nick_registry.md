@@ -2354,3 +2354,52 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 **产物**：`wiki/sources/github/GITHUB_REPOS_INVENTORY_20261117.md` + `github_repos_inventory_20261117.csv`
 
 🕵️ nick_fury · 2026-11-17 10:40 CST · L-71 族 6 子条
+
+---
+
+## L-72 · 发现扫描的三类噪声 + 引用频次必须区分"策展内容"与"自动生成"（2026-11-17）
+
+> 触发：文博要求"搜我们还没订阅、值得关注的 GitHub 库" → 24 条检索 649 命中 → 推荐 26 个。
+> 核心价值：修掉一个**会得出错误结论的计数口径**（"124 次引用"是假象），沉淀噪声分类与自有仓库判定法。
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-72.1 | **引用频次必须分三层报告**（全量 grep / 自动生成层 / 策展内容层），依赖分析**只用策展层** | "langgraph 124 次"→ 真实 2 次 |
+| L-72.2 | **自动生成文件必须显式排除**再算密度（`github_tracking_*.md` 135 个 · `github_discover_*.md` · RSS 原文归档） | 策展层真实值 151 仓库 / 253 引用 |
+| L-72.3 | **镜像 spam 家族按 desc 聚类识别**，同 desc + owner 随机 = 家族，全家桶只留最高星 | 剔除 `top*xxx/ai--manus2.0` 三胞胎等 |
+| L-72.4 | **政治/无关内容库按 desc 关键词剔除**，高星 ≠ 相关 | 剔除 `cirosantilli/china-dictatorship` 等 |
+| L-72.5 | **自有仓库判定用 `user/repos?affiliation=owner`**（含私有），Search API 同名匹配不可信 | `wenbo0527/personal-site` 误配到他人同名库 → 修正为已解散 |
+| L-72.6 | **推荐理由必须人工核验 README**，不能只靠 desc + stars | 24 个候选逐个抽读 README |
+| L-72.7 | **推荐按"补结构性缺口"排序，不按 stars** | A 级第一是 4.3k⭐ 中文架构书，非 57k⭐ 垂直库 |
+
+**边界**：✅ 全程只读（未改 `github_tracked_repos.json` · 未新增 cron · 未改既有文件）· ✅ 仅新增报告与 CSV · ✅ token 未落盘
+
+**lesson 全文**：`lesson-2026-11-17-gh-discover-noise-and-counting-caliber.md`
+
+**产物**：`wiki/sources/github/GITHUB_DISCOVER_RECOMMENDATIONS_20261117.md` + `github_discover_recommendations_20261117.csv`
+
+🕵️ nick_fury · 2026-11-17 11:05 CST · L-72 族 7 子条
+
+---
+
+## L-73 · GitHub tracker 订阅扩量后的两个真 bug（token 认证 + 报告截断）（2026-11-17）
+
+> 触发：文博要求"补充订阅"（A 级 7 + B 级 12 追加进 `github_tracked_repos.json`）→ 订阅 16 → 35。
+> 价值：修复 2 个会让订阅**形同虚设**的真 bug + 修掉清单里 3 个已坏的仓库。
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-73.1 | **凭据读取三级回退**：文件 → 环境变量 → **CLI 登录态**（`gh auth token`）。自研脚本最易漏第三级 | `.github_token` 不存在 + cron 无 env → 未认证限流 60/h → 35 仓库全 403。修后 35/35 ✅ |
+| L-73.2 | **报告输出截断必须随订阅量检查**。写死 `[:10]` 在 16 个时无害，35 个时静默丢 25 个 | 订阅扩量后 25 个仓库永不出现在报告 |
+| L-73.3 | **"TOP N 详情 + 其余紧凑表"** 是订阅清单类报告的标准结构（可读性 + 完整性兼得）| 详细 10 + 全量表 25 = 35 全覆盖 |
+| L-73.4 | **订阅前逐个验活**（HTTP + 现名比对），已改名/已删的当场修正 | `awesome-llm-apps` 404 → `Shubhamsaboo/awesome-llm-apps`；`llama.cpp` → `ggml-org/`；`dbt-core` → `dbt-labs/dbt` |
+| L-73.5 | **重复副本要同步**：`scripts/` 与 `skills/rss-intelligence/scripts/` 两份 tracker 完全相同，改一处必须同步两处 | 已同步 |
+| L-73.6 | **改脚本后必做端到端实跑**（L-15），只 py_compile 抓不到 | 两个 bug 都只有实跑才暴露 |
+
+**边界**：✅ 只增不覆盖（原 16 个全保留）· ✅ 备份 `github_tracked_repos.json.bak.20261117` · ✅ 未新增 cron（网关断连无法核验 cron 现状 → 守 L-13 不擅自建）
+
+**lesson 全文**：`lesson-2026-11-17-gh-tracker-token-and-report-truncation.md`
+
+**产物**：`scripts/github_tracked_repos.json`（35 个 + tiers）· 验证报告 `github_tracking_20261117_1058.md`
+
+🕵️ nick_fury · 2026-11-17 11:15 CST · L-73 族 6 子条

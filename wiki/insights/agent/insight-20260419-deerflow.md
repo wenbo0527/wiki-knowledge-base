@@ -204,7 +204,7 @@ Harness Layer是价值所在（不是模型选择，而是编排、监控、优�
 
 - **Discord社区**: https://discord.gg/deerflow
 - **GitHub Discussions**: https://github.com/deerflow/deerflow/discussions
-- **Awesome DeerFlow**: https://github.com/awesome-deerflow/awesome-deerflow
+- **Awesome DeerFlow**: https://github.com/awesome-deerflow/awesome-deerflow ⚠️ 2026-11-17 实测该仓库已删除（404），链接暂留作历史痕迹
 
 ### 6.3 字节跳动技术输出
 

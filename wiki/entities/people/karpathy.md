@@ -44,7 +44,7 @@ Andrej Karpathy 是著名的AI研究员和计算机科学家，斯坦福大学�
 | [llm.c](https://github.com/karpathy/llm.c) | 32k+ | 纯C/CUDA训练LLM |
 | [nanoGPT](https://github.com/karpathy/nanoGPT) | 14k+ | 最小GPT实现 |
 | [nanochat](https://github.com/karpathy/nanochat) | 9k+ | 端到端ChatGPT |
-| [microGPT](https://github.com/karpathy/microgpt) | 5k+ | 200行Python实现GPT |
+| [microGPT](https://github.com/karpathy/nanochat) | 5k+ | 200行Python实现GPT |
 
 ### YouTube教学
 

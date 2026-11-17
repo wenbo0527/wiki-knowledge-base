@@ -67,6 +67,7 @@ date: 2026-04-27
 
 \`\`\`bash
 git clone https://github.com/wenbo0527/fintech-cdp-analytics.git
+# ⚠️ 2026-11-17 实测：该仓库当前不存在（私有未公开或已删除），clone 前请先确认仓库状态
 cd fintech-cdp-analytics
 npm install
 npm run dev
@@ -133,6 +134,7 @@ Vue 3 | Vite | Arco Design | Python | FastAPI | PostgreSQL | Redis
 
 \`\`\`bash
 git clone https://github.com/wenbo0527/fintech-attribution-dashboard.git
+# ⚠️ 2026-11-17 实测：该仓库当前不存在（私有未公开或已删除），clone 前请先确认仓库状态
 cd fintech-attribution-dashboard
 pip install -r requirements.txt
 streamlit run dashboard.py
@@ -190,7 +192,7 @@ streamlit run dashboard.py
 ## 🚀 快速开始
 
 \`\`\`bash
-git clone https://github.com/wenbo0527/fintech-data-platform.git
+git clone https://github.com/wenbo0527/fintech-data-portal.git
 cd fintech-data-platform/apps/metrics-platform
 npm install && npm run dev
 \`\`\`
