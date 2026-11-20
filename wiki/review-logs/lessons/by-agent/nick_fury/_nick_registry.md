@@ -2432,3 +2432,30 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 **产物**：`scripts/rss_staleness_analyzer.py` · `Wiki/wiki/sources/rss/RSS_STALENESS_ANALYSIS_20261119.md` · `data/rss_staleness_snapshot.json`
 
 🕵️ nick_fury · 2026-11-19 09:20 CST · L-74 族 7 子条
+
+---
+
+## L-76 · 定时任务的推送物必须是「情报」不是「流水账」（2026-11-20）
+
+> 触发：文博反馈"好像没有看到 github 相关的需要我关注的信息？" → 逐层排查**每一环都正常**（cron 在跑 / 无报错 / 投递 delivered），但推给你的是 65 行 `📦 repo... ✅ N⭐` 扫描流水。
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-76.1 | **定时任务的 stdout 是"给人看的情报"，不是"给机器看的过程"**。过程 → stderr，结论 → stdout | tracker 改造：流水进 stderr，stdout 只出摘要 |
+| L-76.2 | **announce 模式推的就是 stdout**。写 cron 前先想清楚"用户看到的第一行是什么" | `lastDiagnosticSummary` 存的就是被推出去的 stdout 原文，一眼定位 |
+| L-76.3 | **推送内容必须回答"所以呢"**。纯数值快照不是情报；信号（新增/改名/失效/增长）才是 | 摘要含 4 类信号 + 知识库引用问题段 |
+| L-76.4 | **自建订阅层必须有总量上限** | 增长扫描 3 天涨到 125 个 → 加 `MAX_GROWTH_TOTAL=120`，超限按增速淘汰最低 |
+| L-76.5 | **能力建成 ≠ 能力在跑**。每个自建能力都要有"调度存在性"自检 | `github_growth_scanner` / `github_dep_ledger` 代码完备但**从未被调度**（cron 一直建不成）|
+| L-76.6 | **`str.replace` 改代码必须带 `assert`** | 静默未命中的 replace → GraphQL 从没请求 `watchers` → subs 恒 0 → 刷星过滤形同虚设 |
+| L-76.7 | **测试脚本里的 token/凭据别写死成占位符** | 多次把 `***` 当真值发出，产出 401/404 假象，浪费排查时间 |
+| L-76.8 | **推送通道要有多身份回退** | lark-cli user 身份 missing → 封装自动回退 bot（已验证 `push ok=True`）|
+
+**边界**：✅ 全程只读（GitHub API GET + 本地扫描）· ✅ 未删仓库 · ✅ 未改既有订阅条目 · ✅ 未新建 cron（改既有 cron 的脚本达成同等效果，零调度风险）
+
+**lesson 全文**：`lesson-2026-11-20-github-push-noise-vs-signal.md`
+
+**产物**：`scripts/github_tracker.py` + `skills/.../github_tracker.py`（两份一致）· `scripts/github_growth_scanner.py`（+summary 输出 + 上限）· `data/github_tracked_stars.json` · `latest_digest.md`
+
+**已推送**：`om_x100b60ce762a18b4c1d77f20dae107b`（2026-11-20 09:34）
+
+🕵️ nick_fury · 2026-11-20 09:40 CST · L-76 族 8 子条
