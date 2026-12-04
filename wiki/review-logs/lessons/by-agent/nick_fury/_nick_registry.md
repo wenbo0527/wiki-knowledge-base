@@ -2523,3 +2523,29 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 **产物**：`workspace-agents/migration-workbuddy/FUNCTIONS_INVENTORY_20261204.md`（19.8KB · 12 项 · 42 复选框）
 
 🕵️ nick_fury · 2026-12-04 09:50 CST · L-78 族 5 子条
+
+---
+
+## L-79 · 静默故障链（同机交接场景复盘）（2026-12-04）
+
+> 触发：WorkBuddy 交接清单 → 挖出**静默 120 天的故障链**（PAT 泄漏 → push protection 拦 136 个提交 → 告警通道同时失效 → 零感知）。
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-79.1 | **告警通道必须与主通道解耦** | 告警失败是「静默 120 天」的第二环 |
+| L-79.2 | **修一个通道 ≠ 修所有调用方**（绕过封装的直连会漏修）| wrapper 修好了，shell 直连 lark-cli 的脚本仍失效 |
+| L-79.3 | **规则写进文档 ≠ 落到执行** | L-58.3 的 pre-commit hook 缺失 120 天 → 规则空转 |
+| L-79.4 | **破坏性操作先在克隆副本上演练**再申请批准 | filter-repo 演练：299 提交零丢失、PAT 提交 2→0、2.6 秒 |
+| L-79.5 | **物理共享 ≠ 可访问**（必须核对对方沙箱/权限是否覆盖你的路径）| WorkBuddy 沙箱 108 条规则全指向自己目录，无一条覆盖 `~/.openclaw/` |
+| L-79.6 | **交接完成 ≠ 文档交付**，以接收侧**实际落盘内容**验收 | 钟离先例：memoryBlock 为空 |
+| L-79.7 | **同机后接口成本下降 ↔ 冲突面上升**，须立**单写者原则** | Wiki 建议保持 OpenClaw 单写 |
+
+**同机三条硬约束**：① 沙箱不覆盖我的工作区 ② WorkBuddy 未接飞书（claw.channels 仅 wechatmp）③ 其自动化调度器曾 disk-full 瞬时故障
+
+**边界**：✅ 生产仓库未做破坏性改写（force push 待批准）· ✅ 脱敏有备份 · ✅ 凭据只测状态码未输出明文 · ✅ 改动均留 .bak
+
+**lesson 全文**：`lesson-2026-11-20-silent-failure-chain-and-same-machine-handover.md`
+
+**产物**：`migration-workbuddy/HANDOVER.md` v2.1（37.4KB · +§11 同机 +§12 push 阻塞）· `FUNCTIONS_INVENTORY_20261204.md` v2.1（23.3KB）
+
+🕵️ nick_fury · 2026-12-04 10:25 CST · L-79 族 7 子条
