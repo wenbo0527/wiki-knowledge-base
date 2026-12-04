@@ -2459,3 +2459,67 @@ C-1 闭环 / C-2 分段 / L-15 端到端 / L-17 read 3 行 / L-31 路径守 / L-
 **已推送**：`om_x100b60ce762a18b4c1d77f20dae107b`（2026-11-20 09:34）
 
 🕵️ nick_fury · 2026-11-20 09:40 CST · L-76 族 8 子条
+
+---
+
+## L-77 · 迁移文档生成 + 字典同名覆盖的静默坑（2026-12-04）
+
+> 触发：文博要求"生成工作迁移文档，把你承接的工作转移给 workbuddy" → 26KB 文档 + 机读 JSON。
+> 价值：修掉一个**会产出错误迁移指令**的静默 bug；沉淀迁移文档方法论。
+> 附注：**网关 CLI 已恢复**（此前断 4 天的 `gateway closed (1000)` 阻塞解除）。
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-77.1 | **同名记录用字典覆盖时必须显式定义谁优先** | `daily·report·c3` / `tech·briefing` 一启一停 → 初版文档显示的是**停用那条**的 ID 与计划，照抄会建出错误任务。改为「enabled 优先」 |
+| L-77.2 | **迁移文档必须由脚本从权威源渲染，不手抄** | 29 条 cron 全部来自 sqlite `cron_jobs` + CLI 交叉验证，逐条对齐 |
+| L-77.3 | **迁移文档同时给人读版和机读版** | `HANDOVER.md` + `HANDOVER_INVENTORY.json`（含 `migration_commands` 可直接驱动脚本）|
+| L-77.4 | **路径替换是迁移头号坑**，必须显式警告 + 预生成替换后命令 + 迁移后 `grep -c nick_fury` 应为 0 | 29 条 argv 全部硬编码 nick_fury 路径 |
+| L-77.5 | **文档要写「什么不做」**：停用任务清单 + 风险清单 + 未完成事项 + 验收标准 | 10 停用 + 10 风险 + 8 遗留 + 5 验收 |
+| L-77.6 | **迁移必查 4 类隐性依赖**：副本分叉 / 全局路径共享 / 投递目标 / 凭据归属 | `wiki·auto·commit` 指全局 `~/.nickfury/`（两 agent 共用会双跑）；29 条全投文博本人 open_id |
+
+**边界**：✅ 只读盘点 + 新增文档（未改 cron / 未建 agent / 未建账号 / 未停用任务）· ✅ 迁移命令只写在文档里未执行 · ✅ 数据全部实测
+
+**lesson 全文**：`lesson-2026-12-04-handover-doc-and-dict-overwrite-bug.md`
+
+**产物**：`~/.openclaw/workspace-agents/migration-workbuddy/HANDOVER.md` + `HANDOVER_INVENTORY.json` · `scripts/gen_handover_workbuddy.py`
+
+🕵️ nick_fury · 2026-12-04 09:30 CST · L-77 族 6 子条
+
+### 🔄 L-77 族补充（L-77.7 · 2026-12-04 09:45 CST）
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-77.7 | **交接前必须确认接收方的「真实性质」，不能靠同名推断** | v1 假设 workbuddy = OpenClaw 内建 agent → 主线/步骤/风险全部基于错误前提，**整份作废重写**。文博澄清「workbuddy 是腾讯的 Agent 应用」后改为**三层分离**：L1 判断层(→Skill) / L2 知识层(→知识库) / L3 执行层(留本地) |
+
+**v2 产物**：migration-workbuddy/HANDOVER.md（27.9KB · 10 节）+ HANDOVER_INVENTORY.json（keep_local 11 / method_only 8 / handover_commands 19）
+
+**旧工作没浪费**：v1 的 19 条 cron 迁移命令降级为「附录 A · 备用方案：若改为在 OpenClaw 内建 workbuddy agent」，路径替换已预先做好（零残留）。
+
+> 🔧 **元教训**：交接文档的**主线由接收方性质决定**，不是由交接方资产决定。同名 ≠ 同类。
+
+🕵️ nick_fury · 2026-12-04 09:45 CST
+
+---
+
+## L-78 · 外部模板里的「本机探测结果」必须在本机复测（2026-12-04）
+
+> 触发：文博转来 WorkBuddy 出的《OpenClaw → WorkBuddy 职能交接清单》模板，要求按 12 项盘点输出。
+> 核心价值：模板 §五 的「本机探测结果」**4 条里 3 条与实际不符** —— 若直接采信，会得出「这些职能不存在」的错误结论。
+
+| # | 教训 | 落地 |
+|:---:|:---|:---|
+| L-78.1 | **外部模板里的「本机探测结果」必须在本机复测**，尤其是否定结论（「未发现 / 不存在」）—— 否定结论最难被质疑，也最危险 | 模板 §五 说未发现 skills/cron/memory → 实测**全部存在**（88 skills / sqlite cron 98 条 / 745 记忆）|
+| L-78.2 | **「未发现」≠「不存在」** —— 先确认探测方用的 HOME / 用户 / 路径前缀是否与本机一致 | 探测发生在**另一个 macOS 用户 profile** |
+| L-78.3 | **盘点前先固化本机布局地图**（哪套目录是 live、哪些是 .migrated 历史、哪些 agent-scoped）| 避免把历史目录当 live |
+| L-78.4 | **迁移文档的通用路径必须给映射表**，不能照抄对方模板路径 | 本机为 agent-scoped 布局，已给 §一 完整映射表 |
+| L-78.5 | **「不适用」要写进文档并给理由** | Heartbeat 本机是**空文件** → 标 N/A + 不迁 + 明确「别在 WorkBuddy 侧凭空造一个」|
+
+**盘点结论**：11 项可平滑映射 · **Cron 仅 8/19 可迁**（11 条采集类 argv 全硬编码本机路径，必须留 OpenClaw）· 2 项 N/A（Heartbeat 空文件 / hooks 仅 internal 2 项）
+
+**边界**：✅ 只读盘点（ls/find/sqlite 只读/cron list）· ✅ 未改配置 · 未停任何任务 · ✅ 凭据只列名称/类型/位置，**零明文**
+
+**lesson 全文**：`lesson-2026-12-04-template-probe-must-be-reverified-locally.md`
+
+**产物**：`workspace-agents/migration-workbuddy/FUNCTIONS_INVENTORY_20261204.md`（19.8KB · 12 项 · 42 复选框）
+
+🕵️ nick_fury · 2026-12-04 09:50 CST · L-78 族 5 子条
