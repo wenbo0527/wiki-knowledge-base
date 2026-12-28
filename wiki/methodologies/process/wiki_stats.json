@@ -1,10 +1,10 @@
 {
-  "last_run": "2026-12-28T03:30:54.778133",
-  "total_pages": 3041,
+  "last_run": "2026-12-29T03:30:44.467132",
+  "total_pages": 3047,
   "health_score": 75,
   "health_label": "🟡 良好 (75/100) - 过时页面(30个), 真实死链(20个)",
-  "orphaned_count": 2942,
-  "stale_count": 2844,
+  "orphaned_count": 2948,
+  "stale_count": 2854,
   "dead_links_count": 395,
   "empty_dirs_count": 0
 }
